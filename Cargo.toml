@@ -1,0 +1,20 @@
+[package]
+name = "sw_5_"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+argon2 = "0.5.3"
+axum = { version = "0.8", features = ["multipart"] }
+jsonwebtoken = "10.4.0"
+serde = { version = "1", features = ["derive"] }
+surrealdb = { version = "3", features = ["kv-rocksdb", "kv-mem", "protocol-ws"] }
+surrealdb-types = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "fs"] }
+uuid = { version = "1.23.2", features = ["v4"] }
+
+[profile.release]
+lto = true
+strip = true
+opt-level = 3
+codegen-units = 1
